@@ -1,0 +1,132 @@
+{
+	"info": {
+		"_postman_id": "ipo-api-collection",
+		"name": "IPO API Collection",
+		"description": "Collection for IPO API endpoints - Insert single and multiple IPO records",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Insert Single IPO",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"id\": 32,\n    \"name\": \"<a class=\\\"text-bold text-reset\\\" target=\\\"_blank\\\" href=\\\"https://www.ipopremium.in/view/ipo/32\\\">EP Bio Composites Limited</a>\",\n    \"open\": \"Aug 29, 2022\",\n    \"close\": \"Sep 5, 2022\",\n    \"start_time\": \"10:00:00\",\n    \"end_time\": \"17:00:00\",\n    \"script_code\": \"EPBIO\",\n    \"icon_url\": \"https://assets.ipopremium.in/images/ipo/32.png?random=1759907439\",\n    \"min_price\": 126,\n    \"max_price\": 126,\n    \"lot_size\": 1000,\n    \"premium\": \"33 (26.2%)  <span class=\\\"badge badge-danger\\\">SELLER</span>\",\n    \"allotment_date\": \"Sep 8, 2022\",\n    \"listing_date\": \"Sep 13, 2022\",\n    \"allotment_link\": \"https://www.bigshareonline.com/ipo_Allotment.html\",\n    \"is_buyer\": false,\n    \"is_seller\": true,\n    \"is_pre_apply\": false,\n    \"issue_size\": \"6.35\",\n    \"current_status\": \"closed\",\n    \"listing_price\": null,\n    \"slug\": \"\",\n    \"lead_managers\": [\n        {\n            \"id\": 15,\n            \"name\": \"Aryaman Financial Services Limited\",\n            \"about_section\": \"<div style=\\\"text-align:justify\\\">Aryaman Financial Services Limited is a SEBI-registered Category I Merchant Banker specializing in lead management and syndication for small and medium-sized IPOs, FPOs, rights issues, composite issues, QIPs, PIPE deals, VC funding, and other forms of capital raising. The company has also served as a lead manager for M&AMP;A transactions, open offers, delisting offers, and buybacks. Additionally, Aryaman provides valuation and advisory services for foreign investments, ESOP certifications, fairness opinions for amalgamations, mergers, and spin-off transactions. Listed on the Bombay Stock Exchange, the company&rsquo;s key strengths include offering stock and commodity broking services through its subsidiaries and group companies, as members of BSE, NSE, MCX, and NCDEX.</div>\",\n            \"logo\": \"https://www.chittorgarh.net/images/ipo/aryaman.png\",\n            \"address\": \"Aryaman Financial Services Limited 60, Khatau Building, Ground Floor, Alkesh Dinesh Modi Marg, Fort,\",\n            \"email\": \"info@afsl.co.in\",\n            \"phone\": \"912262166999\",\n            \"website\": \"http://www.afsl.co.in\",\n            \"created_at\": null,\n            \"updated_at\": \"2025-05-09 20:12:09\",\n            \"pivot\": {\n                \"ipo_id\": 32,\n                \"lead_manager_id\": 15,\n                \"created_at\": \"2025-04-23T11:25:26.000000Z\",\n                \"updated_at\": \"2025-04-23T11:25:26.000000Z\"\n            }\n        }\n    ]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/api/ipo",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"ipo"
+					]
+				},
+				"description": "Insert a single IPO record into the database. The API will automatically clean HTML tags from the name field and handle lead managers relationships."
+			},
+			"response": []
+		},
+		{
+			"name": "Insert Multiple IPOs",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "[\n    {\n        \"id\": 32,\n        \"name\": \"<a class=\\\"text-bold text-reset\\\" target=\\\"_blank\\\" href=\\\"https://www.ipopremium.in/view/ipo/32\\\">EP Bio Composites Limited</a>\",\n        \"open\": \"Aug 29, 2022\",\n        \"close\": \"Sep 5, 2022\",\n        \"start_time\": \"10:00:00\",\n        \"end_time\": \"17:00:00\",\n        \"script_code\": \"EPBIO\",\n        \"icon_url\": \"https://assets.ipopremium.in/images/ipo/32.png?random=1759907439\",\n        \"min_price\": 126,\n        \"max_price\": 126,\n        \"lot_size\": 1000,\n        \"premium\": \"33 (26.2%)  <span class=\\\"badge badge-danger\\\">SELLER</span>\",\n        \"allotment_date\": \"Sep 8, 2022\",\n        \"listing_date\": \"Sep 13, 2022\",\n        \"allotment_link\": \"https://www.bigshareonline.com/ipo_Allotment.html\",\n        \"is_buyer\": false,\n        \"is_seller\": true,\n        \"is_pre_apply\": false,\n        \"issue_size\": \"6.35\",\n        \"current_status\": \"closed\",\n        \"listing_price\": null,\n        \"slug\": \"\",\n        \"lead_managers\": [\n            {\n                \"id\": 15,\n                \"name\": \"Aryaman Financial Services Limited\",\n                \"about_section\": \"<div style=\\\"text-align:justify\\\">Aryaman Financial Services Limited is a SEBI-registered Category I Merchant Banker.</div>\",\n                \"logo\": \"https://www.chittorgarh.net/images/ipo/aryaman.png\",\n                \"address\": \"Aryaman Financial Services Limited 60, Khatau Building, Ground Floor, Alkesh Dinesh Modi Marg, Fort,\",\n                \"email\": \"info@afsl.co.in\",\n                \"phone\": \"912262166999\",\n                \"website\": \"http://www.afsl.co.in\",\n                \"created_at\": null,\n                \"updated_at\": \"2025-05-09 20:12:09\"\n            }\n        ]\n    },\n    {\n        \"id\": 33,\n        \"name\": \"Example IPO 2\",\n        \"open\": \"Jan 1, 2023\",\n        \"close\": \"Jan 10, 2023\",\n        \"start_time\": \"10:00:00\",\n        \"end_time\": \"17:00:00\",\n        \"script_code\": \"EXMP2\",\n        \"icon_url\": \"https://example.com/icon.png\",\n        \"min_price\": 100,\n        \"max_price\": 100,\n        \"lot_size\": 500,\n        \"premium\": \"10 (10%)\",\n        \"allotment_date\": \"Jan 15, 2023\",\n        \"listing_date\": \"Jan 20, 2023\",\n        \"allotment_link\": \"https://example.com/allotment\",\n        \"is_buyer\": true,\n        \"is_seller\": false,\n        \"is_pre_apply\": false,\n        \"issue_size\": \"5.00\",\n        \"current_status\": \"open\",\n        \"listing_price\": null,\n        \"slug\": \"example-ipo-2\",\n        \"lead_managers\": []\n    }\n]",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/api/ipos",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"ipos"
+					]
+				},
+				"description": "Insert multiple IPO records in a single request. The body should be an array of IPO objects. Returns a summary of inserted, updated, and failed records."
+			},
+			"response": []
+		},
+		{
+			"name": "Get All IPOs (Paginated)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/ipos?page=1&limit=10",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"ipos"
+					],
+					"query": [
+						{
+							"key": "page",
+							"value": "1",
+							"description": "Page number (default: 1)"
+						},
+						{
+							"key": "limit",
+							"value": "10",
+							"description": "Items per page (default: 10, max: 100)"
+						}
+					]
+				},
+				"description": "Retrieve IPO records with pagination. Query params: page (default 1), limit (default 10, max 100). Response includes pagination metadata: total, page, limit, totalPages, hasNextPage, hasPrevPage."
+			},
+			"response": []
+		},
+		{
+			"name": "Root Endpoint",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						""
+					]
+				},
+				"description": "Health check endpoint to verify the server is running."
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:3000",
+			"type": "string"
+		}
+	]
+}
