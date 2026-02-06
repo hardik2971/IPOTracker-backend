@@ -24,6 +24,7 @@ function prepareIPORecord(ipo) {
         is_pre_apply,
         issue_size,
         current_status,
+        ipo_type,
         listing_price,
         slug,
         lead_managers
@@ -59,6 +60,7 @@ function prepareIPORecord(ipo) {
         is_pre_apply: Boolean(is_pre_apply),
         issue_size,
         current_status,
+        ipo_type: ipo_type || null,
         listing_price: listing_price || null,
         slug: slug || '',
         lead_managers: lead_managers || []
@@ -138,8 +140,8 @@ async function insertSingleIPO(ipoData) {
                 id, name, open, close, start_time, end_time, script_code, icon_url,
                 min_price, max_price, lot_size, premium, allotment_date, listing_date,
                 allotment_link, is_buyer, is_seller, is_pre_apply, issue_size,
-                current_status, listing_price, slug
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                current_status, ipo_type, listing_price, slug
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON DUPLICATE KEY UPDATE
                 name = VALUES(name),
                 open = VALUES(open),
@@ -160,6 +162,7 @@ async function insertSingleIPO(ipoData) {
                 is_pre_apply = VALUES(is_pre_apply),
                 issue_size = VALUES(issue_size),
                 current_status = VALUES(current_status),
+                ipo_type = VALUES(ipo_type),
                 listing_price = VALUES(listing_price),
                 slug = VALUES(slug)`,
             [
@@ -183,6 +186,7 @@ async function insertSingleIPO(ipoData) {
                 preparedIPO.is_pre_apply,
                 preparedIPO.issue_size,
                 preparedIPO.current_status,
+                preparedIPO.ipo_type,
                 preparedIPO.listing_price,
                 preparedIPO.slug
             ]
@@ -390,13 +394,22 @@ async function readAllIPOs() {
     }
 }
 
-// Read IPO records with pagination
-async function readAllIPOsPaginated(page = 1, limit = 10) {
+// Read IPO records with pagination (limit is required by the API route)
+async function readAllIPOsPaginated(page = 1, limit) {
     const connection = await pool.getConnection();
     try {
         page = Math.max(1, parseInt(page, 10) || 1);
-        limit = Math.min(100, Math.max(1, parseInt(limit, 10) || 10));
+        const parsedLimit = parseInt(limit, 10);
+        if (isNaN(parsedLimit) || parsedLimit < 1) {
+            throw new Error('limit must be a positive number');
+        }
+        limit = Math.min(100, parsedLimit);
         const offset = (page - 1) * limit;
+
+        const limitNum = Number(limit);
+        const offsetNum = Number(offset);
+        const sql = `SELECT * FROM ipos ORDER BY created_at DESC, id DESC LIMIT ${limitNum} OFFSET ${offsetNum}`;
+        console.log('[readAllIPOsPaginated] page=%s limit=%s offset=%s sql=%s', page, limitNum, offsetNum, sql);
 
         // Get total count
         const [countRows] = await connection.execute(
@@ -404,11 +417,9 @@ async function readAllIPOsPaginated(page = 1, limit = 10) {
         );
         const total = Number(countRows[0].total);
 
-        // Get paginated IPO records
-        const [ipos] = await connection.execute(
-            'SELECT * FROM ipos ORDER BY id LIMIT ? OFFSET ?',
-            [limit, offset]
-        );
+        // Use .query() so LIMIT/OFFSET are applied (execute() can ignore them in some drivers)
+        const [ipos] = await connection.query(sql);
+        console.log('[readAllIPOsPaginated] got %s rows from db', ipos.length);
 
         await attachLeadManagersToIPOs(connection, ipos);
 

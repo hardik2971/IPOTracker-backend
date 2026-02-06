@@ -77,13 +77,24 @@ app.post("/api/ipos", async (req, res) => {
 });
 
 // GET /api/ipos - Get IPO records with pagination
-// Query params: page (default 1), limit (default 10, max 100)
+// Query params: page (default 1), limit (required, max 100)
 app.get("/api/ipos", async (req, res) => {
   try {
     const page = req.query.page;
     const limit = req.query.limit;
 
+    console.log("[GET /api/ipos] query params:", { page, limit });
+
+    if (limit === undefined || limit === null || String(limit).trim() === "") {
+      return res.status(400).json({
+        success: false,
+        message: "Query parameter 'limit' is required"
+      });
+    }
+
     const result = await readAllIPOsPaginated(page, limit);
+    console.log("[GET /api/ipos] returning", result.data.length, "records, pagination:", result.pagination);
+
     res.json({
       success: true,
       count: result.data.length,
@@ -117,7 +128,7 @@ async function startServer() {
       console.log(`API Endpoints:`);
       console.log(`  POST /api/ipo - Insert single IPO record`);
       console.log(`  POST /api/ipos - Insert multiple IPO records`);
-      console.log(`  GET /api/ipos - Get all IPO records`);
+      console.log(`  GET /api/iposssssss - Get all IPO records`);
     });
   } catch (error) {
     console.error('Error starting server:', error);

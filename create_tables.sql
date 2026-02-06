@@ -8,7 +8,7 @@
 -- Main table for storing IPO records
 -- ============================================
 CREATE TABLE IF NOT EXISTS `ipos` (
-    `id` INT PRIMARY KEY,
+    `id` INT AUTO_INCREMENT PRIMARY KEY,
     `name` VARCHAR(500),
     `open` VARCHAR(50),
     `close` VARCHAR(50),
@@ -28,6 +28,7 @@ CREATE TABLE IF NOT EXISTS `ipos` (
     `is_pre_apply` BOOLEAN DEFAULT FALSE,
     `issue_size` VARCHAR(50),
     `current_status` VARCHAR(50),
+    `ipo_type` VARCHAR(50) NULL,
     `listing_price` DECIMAL(10, 2) NULL,
     `slug` VARCHAR(255) DEFAULT '',
     `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -41,7 +42,7 @@ CREATE TABLE IF NOT EXISTS `ipos` (
 -- Table for storing lead manager information
 -- ============================================
 CREATE TABLE IF NOT EXISTS `lead_managers` (
-    `id` INT PRIMARY KEY,
+    `id` INT AUTO_INCREMENT PRIMARY KEY,
     `name` VARCHAR(500),
     `about_section` TEXT,
     `logo` TEXT,

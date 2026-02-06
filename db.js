@@ -73,7 +73,7 @@ async function initializeDatabase() {
         // Create IPOs table
         await connection.execute(`
             CREATE TABLE IF NOT EXISTS ipos (
-                id INT PRIMARY KEY,
+                id INT AUTO_INCREMENT PRIMARY KEY,
                 name VARCHAR(500),
                 open VARCHAR(50),
                 close VARCHAR(50),
@@ -93,6 +93,7 @@ async function initializeDatabase() {
                 is_pre_apply BOOLEAN DEFAULT FALSE,
                 issue_size VARCHAR(50),
                 current_status VARCHAR(50),
+                ipo_type VARCHAR(50) NULL,
                 listing_price DECIMAL(10, 2) NULL,
                 slug VARCHAR(255) DEFAULT '',
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -105,7 +106,7 @@ async function initializeDatabase() {
         // Create lead_managers table
         await connection.execute(`
             CREATE TABLE IF NOT EXISTS lead_managers (
-                id INT PRIMARY KEY,
+                id INT AUTO_INCREMENT PRIMARY KEY,
                 name VARCHAR(500),
                 about_section TEXT,
                 logo TEXT,
